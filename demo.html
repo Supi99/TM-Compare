@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TM Compare - Demo</title>
+  <link rel="stylesheet" href="tm-compare.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #0a0b0e;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="tm-compare-root"></div>
+  </div>
+
+  <script>
+    // Dati fake per demo
+    const fakeCampaigns = [
+      { id: '1', name: 'Winter 2026' },
+      { id: '2', name: 'Fall 2025' },
+      { id: '3', name: 'Summer 2025' },
+      { id: '4', name: 'Spring 2025' },
+      { id: '5', name: 'Winter 2025' }
+    ];
+
+    const fakeMaps = [
+      { mapUid: 'map1', mapId: 'id1', name: 'Summer 2026 - 01' },
+      { mapUid: 'map2', mapId: 'id2', name: 'Autumn 2026 - 02' },
+      { mapUid: 'map3', mapId: 'id3', name: 'Winter 2026 - 03' },
+      { mapUid: 'map4', mapId: 'id4', name: 'Spring 2026 - 04' },
+      { mapUid: 'map5', mapId: 'id5', name: 'Winter 2026 - 05' },
+      { mapUid: 'map6', mapId: 'id6', name: 'Winter 2026 - 06' },
+      { mapUid: 'map7', mapId: 'id7', name: 'Winter 2026 - 07' },
+      { mapUid: 'map8', mapId: 'id8', name: 'Winter 2026 - 08' },
+      { mapUid: 'map9', mapId: 'id9', name: 'Winter 2026 - 09' },
+      { mapUid: 'map10', mapId: 'id10', name: 'Winter 2026 - 10' },
+      { mapUid: 'map11', mapId: 'id11', name: 'Winter 2026 - 11' },
+      { mapUid: 'map12', mapId: 'id12', name: 'Winter 2026 - 12' },
+      { mapUid: 'map13', mapId: 'id13', name: 'Winter 2026 - 13' },
+      { mapUid: 'map14', mapId: 'id14', name: 'Winter 2026 - 14' },
+      { mapUid: 'map15', mapId: 'id15', name: 'Winter 2026 - 15' },
+      { mapUid: 'map16', mapId: 'id16', name: 'Winter 2026 - 16' },
+      { mapUid: 'map17', mapId: 'id17', name: 'Winter 2026 - 17' },
+      { mapUid: 'map18', mapId: 'id18', name: 'Winter 2026 - 18' },
+      { mapUid: 'map19', mapId: 'id19', name: 'Winter 2026 - 19' },
+      { mapUid: 'map20', mapId: 'id20', name: 'Winter 2026 - 20' },
+      { mapUid: 'map21', mapId: 'id21', name: 'Winter 2026 - 21' },
+      { mapUid: 'map22', mapId: 'id22', name: 'Winter 2026 - 22' },
+      { mapUid: 'map23', mapId: 'id23', name: 'Winter 2026 - 23' },
+      { mapUid: 'map24', mapId: 'id24', name: 'Winter 2026 - 24' },
+      { mapUid: 'map25', mapId: 'id25', name: 'Winter 2026 - 25' },
+    ];
+
+    const fakePlayers = [
+      { accountId: 'p1', name: 'SuperTiLuca', color: '#f5e642' },
+      { accountId: 'p2', name: 'SpeedDemon', color: '#3d9bff' },
+      { accountId: 'p3', name: 'RacerX', color: '#3dffa0' }
+    ];
+
+    const fakeTimes = {
+      'map1': { 'p1': 45230, 'p2': 44890, 'p3': 46120 },
+      'map2': { 'p1': 52340, 'p2': 51200, 'p3': null },
+      'map3': { 'p1': 38900, 'p2': 39450, 'p3': 38780 },
+      'map4': { 'p1': null, 'p2': 61230, 'p3': 62100 },
+      'map5': { 'p1': 49800, 'p2': 48900, 'p3': 50200 },
+      'map6': { 'p1': 42100, 'p2': 41800, 'p3': 42500 },
+      'map7': { 'p1': 55600, 'p2': null, 'p3': 54900 },
+      'map8': { 'p1': 47300, 'p2': 46800, 'p3': 47700 },
+      'map9': { 'p1': 39200, 'p2': 39800, 'p3': 38900 },
+      'map10': { 'p1': 51200, 'p2': 50700, 'p3': null },
+      'map11': { 'p1': 44500, 'p2': 44200, 'p3': 45100 },
+      'map12': { 'p1': null, 'p2': 58300, 'p3': 57800 },
+      'map13': { 'p1': 40800, 'p2': 41200, 'p3': 40500 },
+      'map14': { 'p1': 53700, 'p2': 52900, 'p3': 54200 },
+      'map15': { 'p1': 46900, 'p2': 46400, 'p3': 47300 },
+      'map16': { 'p1': 43200, 'p2': null, 'p3': 43600 },
+      'map17': { 'p1': 50100, 'p2': 49800, 'p3': 50500 },
+      'map18': { 'p1': 41500, 'p2': 41900, 'p3': 41200 },
+      'map19': { 'p1': 54800, 'p2': 54300, 'p3': null },
+      'map20': { 'p1': 48200, 'p2': 47700, 'p3': 48600 },
+      'map21': { 'p1': null, 'p2': 60500, 'p3': 59900 },
+      'map22': { 'p1': 42800, 'p2': 43200, 'p3': 42500 },
+      'map23': { 'p1': 51900, 'p2': 51400, 'p3': 52300 },
+      'map24': { 'p1': 45700, 'p2': 45200, 'p3': 46100 },
+      'map25': { 'p1': 49300, 'p2': 48800, 'p3': 49700 }
+    };
+
+    // Funzioni utility
+    function escHtml(str) {
+      return String(str).replace(/[&<>"']/g, c =>
+        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+      );
+    }
+
+    function formatTime(ms) {
+      if (ms === null || ms === undefined) return '–';
+      const totalSec = Math.floor(ms / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      const millis = ms % 1000;
+      return (mins > 0 ? mins + ':' : '') +
+             String(secs).padStart(mins > 0 ? 2 : 1, '0') + '.' +
+             String(millis).padStart(3, '0');
+    }
+
+    function formatDelta(ms) {
+      if (ms < 1000) return '+' + ms + 'ms';
+      return '+' + formatTime(ms);
+    }
+
+    // Render UI
+    function renderDemo() {
+      const root = document.getElementById('tm-compare-root');
+      
+      // Header
+      let html = '<div class="tmc-header">' +
+        '<div class="tmc-logo">🏁</div>' +
+        '<span class="tmc-title">TM Campaign Compare</span>' +
+      '</div>';
+
+      // Controls
+      html += '<div class="tmc-controls">' +
+        '<div class="tmc-field tmc-campaign-field">' +
+          '<label class="tmc-label">Campagna</label>' +
+          '<div class="tmc-campaign-grid">';
+      
+      fakeCampaigns.forEach((c, i) => {
+        html += '<label class="tmc-campaign-card">' +
+          '<input type="radio" name="campaign" value="' + c.id + '"' + (i === 0 ? ' checked' : '') + '>' +
+          '<span class="tmc-campaign-name">' + escHtml(c.name) + '</span>' +
+        '</label>';
+      });
+      
+      html += '</div></div>' +
+        '<div class="tmc-field">' +
+          '<label class="tmc-label">Aggiungi player</label>' +
+          '<div class="tmc-input-wrap">' +
+            '<input type="text" class="tmc-input" placeholder="Incolla AccountID o URL trackmania.io/player/…">' +
+          '</div>' +
+          '<div style="font-size:11px;color:var(--tm-muted);margin:4px">' +
+            'Vai su trackmania.io, cerca il player, copia l\'URL e incollalo qui. Poi premi Invio o Aggiungi.' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+      // Players
+      html += '<div class="tmc-players-section">' +
+        '<div class="tmc-players-header">' +
+          '<span class="tmc-section-title">Player</span>' +
+          '<span class="tmc-player-count">Player: ' + fakePlayers.length + '</span>' +
+        '</div>' +
+        '<div class="tmc-player-chips">';
+      
+      fakePlayers.forEach(p => {
+        html += '<div class="tmc-chip">' +
+          '<span class="tmc-chip-dot" style="background:' + p.color + '"></span>' +
+          escHtml(p.name) +
+          '<button class="tmc-chip-remove">×</button>' +
+        '</div>';
+      });
+      
+      html += '</div></div>';
+
+      // Run button
+      html += '<div class="tmc-run-wrap">' +
+        '<button class="tmc-btn">' +
+          '<span class="tmc-btn-icon">▶</span> Confronta' +
+        '</button>' +
+      '</div>';
+
+      // Results
+      html += '<div class="tmc-results visible">' +
+        '<div class="tmc-results-header">' +
+          '<span class="tmc-section-title">Risultati</span>' +
+          '<span class="tmc-campaign-badge">Winter 2026</span>' +
+        '</div>' +
+        '<div class="tmc-table-wrap">' +
+          '<table class="tmc-table">' +
+            '<thead><tr><th class="player-col">Player</th>';
+      
+      fakeMaps.forEach((m, i) => {
+        html += '<th class="map-col">' +
+          '<span class="tmc-track-num">#' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<span class="tmc-track-name">' + escHtml(m.name) + '</span>' +
+        '</th>';
+      });
+      
+      html += '</tr></thead><tbody>';
+
+      // Rows per player
+      fakePlayers.forEach(player => {
+        html += '<tr>' +
+          '<td class="player-name-cell">' +
+            '<span class="tmc-ph-dot" style="background:' + player.color + '"></span>' +
+            '<span class="tmc-player-name">' + escHtml(player.name) + '</span>' +
+          '</td>';
+        
+        fakeMaps.forEach(map => {
+          const t = fakeTimes[map.mapUid][player.accountId];
+          
+          if (t === null || t === undefined) {
+            html += '<td><span class="tmc-time no-time">–</span></td>';
+          } else {
+            // Trova best/worst
+            const allTimes = fakePlayers.map(p => fakeTimes[map.mapUid][p.accountId])
+              .filter(x => x !== null && x !== undefined);
+            const minT = Math.min(...allTimes);
+            const maxT = allTimes.length > 1 ? Math.max(...allTimes) : null;
+            const isBest = allTimes.length > 1 && t === minT;
+            const isWorst = allTimes.length > 1 && t === maxT;
+            const cls = isBest ? 'best' : (isWorst ? 'worst' : '');
+            const delta = (!isBest && minT) ? '<div class="tmc-delta">' + formatDelta(t - minT) + '</div>' : '';
+            
+            html += '<td><div class="tmc-time ' + cls + '">' + formatTime(t) + '</div>' + delta + '</td>';
+          }
+        });
+        
+        html += '</tr>';
+      });
+
+      // Footer totals
+      html += '</tbody><tfoot>';
+      fakePlayers.forEach(player => {
+        let total = 0;
+        let hasTime = false;
+        fakeMaps.forEach(map => {
+          const t = fakeTimes[map.mapUid][player.accountId];
+          if (t) { total += t; hasTime = true; }
+        });
+        
+        const allTotals = fakePlayers.map(p => {
+          let sum = 0;
+          fakeMaps.forEach(m => {
+            const t = fakeTimes[m.mapUid][p.accountId];
+            if (t) sum += t;
+          });
+          return sum > 0 ? sum : null;
+        }).filter(x => x);
+        const minTotal = Math.min(...allTotals);
+        const isBest = hasTime && total === minTotal;
+        
+        html += '<tr>' +
+          '<td class="player-name-cell"><span class="tmc-player-name">' + escHtml(player.name) + '</span></td>' +
+          '<td colspan="' + fakeMaps.length + '" class="total-time ' + (isBest ? 'best' : '') + '">' +
+            (hasTime ? formatTime(total) : '–') +
+          '</td>' +
+        '</tr>';
+      });
+      
+      html += '</tfoot></table></div></div>';
+
+      // Footer
+      html += '<div class="tmc-footer">Powered by <a href="https://trackmania.io" target="_blank">trackmania.io</a></div>';
+
+      root.innerHTML = html;
+    }
+
+    // Init
+    renderDemo();
+  </script>
+</body>
+</html>
